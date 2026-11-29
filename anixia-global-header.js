@@ -150,7 +150,7 @@
           <button class="anixia-header-button" id="home-logout" type="button" hidden>ログアウト</button>
           <button class="anixia-header-button" id="anixia-theme-toggle" type="button" aria-label="ダークモードに切り替え" title="テーマを切り替え">☾</button>
           <button class="anixia-header-button anixia-menu-toggle" id="anixia-menu-toggle" type="button" aria-expanded="false" aria-controls="anixia-global-nav" aria-label="メニューを開く"><span aria-hidden="true">☰</span><span class="anixia-menu-label">メニュー</span></button>
-          <button class="anixia-header-button" id="language-toggle" type="button">EN</button>
+
         </div>
       </div>`;
     header.querySelectorAll(".anixia-global-nav a").forEach(a => {
@@ -168,13 +168,7 @@
       if (path === current || (!path && !current)) a.setAttribute("aria-current", "page");
     });
     installTheme(header);
-    const language = header.querySelector("#language-toggle");
-    language.textContent = (localStorage.getItem("anixia-language") || "ja") === "ja" ? "EN" : "日本語";
-    language.addEventListener("click", () => {
-      const next = (localStorage.getItem("anixia-language") || "ja") === "ja" ? "en" : "ja";
-      if (window.ANIXIA_SET_LANGUAGE) window.ANIXIA_SET_LANGUAGE(next);
-      else { localStorage.setItem("anixia-language", next); location.reload(); }
-    });
+    // ANIXIA is Japanese-only; language switching is intentionally disabled.
 
     const menuButton = header.querySelector("#anixia-menu-toggle");
     const closeMenu = () => {
