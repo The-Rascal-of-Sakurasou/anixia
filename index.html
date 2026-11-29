@@ -191,7 +191,7 @@
       genres_label:"BROWSE BY GENRE",genres_title:"Browse by genre",genres_sub:"Explore titles by genre",view_genres:"All genres →",season_title:"Seasonal anime",season_sub:"Currently airing and upcoming titles",community_title:"Community",community_sub:"Browse community posts"
     }
   };
-  let lang = localStorage.getItem("anixia-language") || "ja";
+  const lang = "ja";
   const apply = () => {
     const dict = translations[lang] || translations.ja;
     document.documentElement.lang = lang;
@@ -211,13 +211,7 @@
       if (el.dataset.en) el.textContent = el.dataset.en;
     });
   };
-  document.getElementById("language-toggle").addEventListener("click", () => {
-    lang = lang === "ja" ? "en" : "ja";
-    localStorage.setItem("anixia-language", lang);
-    apply();
-    window.ANIXIA_RELOAD_HOME = true;
-    window.dispatchEvent(new Event("anixia:languagechange"));
-  });
+
   window.ANIXIA_LANG = () => lang;
   window.ANIXIA_I18N = translations;
   apply();
